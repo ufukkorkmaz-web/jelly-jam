@@ -280,6 +280,47 @@ select option{background:#1a1040;color:#f6f2ff}
   .logo{font-size:1.7rem}.lw-l,.wn{display:none}.lw-s{display:inline}.btn .lbl{display:none}.btn{padding:9px 10px}.v{font-size:2rem}.hero .logo{font-size:2.6rem}
   .tools{gap:6px}.orbit i{width:38px;height:38px}.stars svg{width:52px;height:52px}
 }
+/* Mobile layout: independent from the desktop arcade. */
+@media (max-width: 600px){
+  body{padding:8px max(8px,env(safe-area-inset-right,0px)) 12px max(8px,env(safe-area-inset-left,0px));}
+  .app{gap:10px;max-width:540px}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+  .top .logo{font-size:clamp(1.7rem,7vw,2.3rem)}
+  .lvl{font-size:.85rem;padding:6px 10px;justify-self:end}
+  .lw-l,.wn{display:none}.lw-s{display:inline}
+  .tools{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .tools .btn{min-height:44px;padding:6px 3px;gap:3px;flex-direction:column;border-radius:12px;font-size:.68rem;white-space:nowrap}
+  .tools .btn .lbl{display:inline}.tools .btn svg{width:17px;height:17px}
+  .layout{gap:8px;grid-template-areas:"hud" "chips" "main" "tray" "settings"}
+  .stagewrap{display:contents}
+  #tilt{grid-area:main;justify-self:center}
+  .foot{grid-area:settings;justify-self:center;width:100%;font-size:.76rem;gap:6px}
+  .foot .btn,.foot select{min-height:44px;font-size:.78rem;padding:7px 9px}
+  .foot label{gap:5px;flex-wrap:wrap}
+  .hud{gap:8px;grid-template-columns:minmax(0,.65fr) minmax(0,1.65fr)}
+  .stat{padding:8px 12px 9px;border-radius:16px}.stat.moves{align-items:center}
+  .v{font-size:1.9rem}.k{font-size:.65rem}.barwrap{margin-top:5px}.bar{height:8px}.stm{width:19px;height:19px}
+  .goaltxt{margin-top:7px;font-size:.73rem}.chips{gap:5px}.chip{font-size:.72rem;padding:4px 9px}
+  #stage{padding:6px;width:calc(var(--bw,320px) + 12px);border-radius:21px}
+  #stage::before{border-radius:23px}#stage::after{border-radius:21px}#board{border-radius:15px}
+  .tray{padding:7px 10px 9px;border-radius:16px}.tray h3{margin:0 0 5px}.tray .lnk{min-height:28px;padding:4px 8px}
+  .slots{gap:5px}.slot{border-radius:10px;max-width:48px;width:100%;justify-self:center}.slot .n{right:-3px;top:-3px}
+  .overlay{padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+  .card{padding:16px;gap:12px;border-radius:22px}.card h2{font-size:1.6rem}.hero .logo{font-size:clamp(2rem,10vw,3rem)}
+  .orbit{gap:5px;width:100%}.orbit i{width:clamp(28px,10vw,42px);height:clamp(28px,10vw,42px)}
+  .how li{padding:8px;gap:8px;font-size:.84rem}.card .btn{min-height:44px}.gcols{grid-template-columns:minmax(0,1fr)}
+  .maptop h2{font-size:1.4rem}.mapscroll{border-radius:18px}
+  #toast{max-width:95%;font-size:clamp(.8rem,4vw,1.1rem);padding:6px 10px;white-space:normal;text-align:center}
+}
+@media (max-width:360px){
+  .foot{justify-content:center}.foot label{flex:1;justify-content:center}.foot #bRestart{flex:1}
+  .tools .btn{font-size:.62rem}.stat{padding-inline:8px}
+}
+/* Jelly Jam 2.0 challenge HUD */
+.challenge{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px;border-radius:15px;background:rgba(30,15,65,.78);box-shadow:inset 0 0 0 1px var(--edge)}
+.challenge b{font-size:.83rem;color:#fff}.challenge small{color:var(--muted);font-size:.72rem}.challenge-meter{height:7px;background:#100923;border-radius:9px;overflow:hidden;margin-top:4px}.challenge-meter i{display:block;height:100%;background:linear-gradient(90deg,#ff3ea5,#ffd93d);border-radius:9px;transition:width .25s}.bossline{grid-column:1/-1}.bossline .challenge-meter i{background:linear-gradient(90deg,#ff5269,#ffb55a)}
+#stage.fever{box-shadow:0 0 26px #ff3ea5,0 0 48px #ffd93d,inset 0 0 0 2px #ffd93d}.ice-layer{position:absolute;inset:calc(var(--cs)*.06);border:2px solid #a9efff;border-radius:calc(var(--cs)*.22);background:linear-gradient(135deg,rgba(180,245,255,.45),transparent 45%,rgba(75,185,255,.3));box-shadow:inset 0 0 9px #8ce8ff,0 0 5px #55cfff;display:flex;align-items:flex-start;justify-content:flex-end;padding:2px;pointer-events:none;z-index:5;color:white;font:bold calc(var(--cs)*.25) system-ui;text-shadow:0 1px 3px #083c70}.ice-layer.cracked{border-style:dashed;opacity:.8}.node.boss{outline:2px solid #ffd93d;outline-offset:3px}.node.boss::before{content:'BOSS';position:absolute;bottom:100%;font-size:2.8cqw;color:#ffd93d;text-shadow:0 1px 3px #000}.bossline b{color:#ffb55a}
+@media(max-width:600px){.challenge{padding:6px 9px;gap:4px}.challenge b{font-size:.75rem}.challenge small{font-size:.67rem}.challenge-meter{height:5px;margin-top:3px}}
 @media (prefers-reduced-motion:reduce){
   .p.boost .i,.p.hint .i,.p.rb .i,.orbit i,.floor::before,#moves.low{animation:none}
   #board.shake{animation:none}.p.land .j,.p.wob .j,.p.jig .j,.node .mas,.node.cur::after{animation:none}
@@ -466,6 +507,8 @@ let worldBk=WORLDS[5].bk,worldFl=WORLDS[5].fl;
 
 /* ---------- state ---------- */
 const S={level:1,moves:0,score:0,goal:1,free:0,dbl:0,over:false,reached:false,used:{}};
+let ice=new Map();
+const bossNames=["Frost King","Sugar Queen","Sunburst Titan","Jungle Guardian","Ember Dragon","Void Overlord"];
 let grid=[],uid=0,busy=true,sel=null,cs=40,shapeMode='mixed',pendingShuffle=false,dblFresh=false,rainbowGiven=false,hintT=0,best={};
 const board=$('#board'),fx=$('#fx'),fctx=fx.getContext('2d');
 
@@ -567,7 +610,10 @@ function layout(){
   const wrap=$('#wrap');
   const wide=matchMedia('(min-width:900px) and (min-height:620px)').matches;
   const avail=wide?Math.min(innerHeight-170,wrap.clientWidth-370-20,640):Math.min(wrap.clientWidth-20,560,Math.max(280,innerHeight-400));
-  cs=Math.max(32,Math.floor(avail/N));const bw=cs*N;
+  // Phones prioritize the largest usable touch board; short screens may scroll.
+  const mobile=matchMedia('(max-width:600px)').matches;
+  const mobileAvail=Math.min(wrap.clientWidth-16,520,Math.max(280,innerHeight-245));
+  cs=mobile?Math.max(1,Math.floor(mobileAvail/N)):Math.max(32,Math.floor(avail/N));const bw=cs*N;
   const d=document.documentElement.style;d.setProperty('--cs',cs+'px');d.setProperty('--bw',bw+'px');
   const dpr=window.devicePixelRatio||1;fx.width=bw*dpr;fx.height=bw*dpr;fctx.setTransform(dpr,0,0,dpr,0,0);
 }
@@ -869,6 +915,10 @@ function tweenScore(){
   scoreShown+=Math.sign(diff)*Math.max(1,Math.ceil(Math.abs(diff)*.12));
   el.textContent=fmt(scoreShown);scoreRaf=requestAnimationFrame(tweenScore);
 }
+function paintIce(){
+  board.querySelectorAll('.ice-layer').forEach(e=>e.remove());
+  for(const [k,hp] of ice){const [r,c]=keyRC(k),e=document.createElement('div');e.className='ice-layer'+(hp===1?' cracked':'');e.style.left='calc(var(--cs)*'+(c+.06)+')';e.style.top='calc(var(--cs)*'+(r+.06)+')';e.style.width='calc(var(--cs)*.88)';e.style.height='calc(var(--cs)*.88)';e.style.right='auto';e.style.bottom='auto';e.textContent=hp;e.setAttribute('aria-hidden','true');board.appendChild(e);}
+}
 function hud(){
   $('#lvlN').textContent=S.level;$('#wname').textContent=' \u00b7 '+WORLDS[worldOf(S.level)].n;
   const mv=$('#moves');mv.textContent=S.moves;mv.classList.toggle('low',S.moves<=5&&S.moves>0);
@@ -881,10 +931,13 @@ function hud(){
   const chips=[];
   if(S.free>0)chips.push('Free moves: '+S.free);
   if(S.dbl>0)chips.push('Score x2 for '+S.dbl+' moves');
-  $('#chips').innerHTML=chips.map(t=>'<span class="chip">'+t+'</span>').join('');
+  const mult=1+Math.min(4,Math.max(0,S.streak-1))*.25;
+  const boss=S.bossMax?'<div class="bossline"><b>'+bossNames[worldOf(S.level)]+' · '+S.bossHP+'/'+S.bossMax+' HP</b><div class="challenge-meter"><i style="width:'+(100*S.bossHP/S.bossMax)+'%"></i></div></div>':'';
+  $('#stage').classList.toggle('fever',S.fever>0);
+  $('#chips').innerHTML='<div class="challenge"><div><b>Combo ×'+mult.toFixed(2).replace(/0$/,'').replace(/\.$/,'')+'</b><br><small>'+S.streak+' successful moves</small></div><div><b>'+(S.fever?'FEVER ×2 · '+S.fever+' moves':'Fever '+S.charge+'/30')+'</b><div class="challenge-meter"><i style="width:'+(S.fever?S.fever/3*100:S.charge/30*100)+'%"></i></div></div>'+boss+'</div>'+ (ice.size?'<span class="chip">❄ Ice: '+ice.size+' cells left</span>':'')+chips.map(t=>'<span class="chip">'+t+'</span>').join('');
 }
-function addScore(n){S.score+=Math.round(n*(S.dbl>0?2:1));hud();pulse('#score');
-  if(!S.reached&&S.score>=S.goal){S.reached=true;say('Goal reached!');sfx.win();fireworks(3);}}
+function addScore(n){S.score+=Math.round(n*(S.dbl>0?2:1)*(S.fever>0?2:1)*(1+Math.min(4,Math.max(0,S.streak-1))*.25));hud();pulse('#score');
+  if(!S.reached&&S.score>=S.goal){S.reached=true;say('Score goal reached!');sfx.win();fireworks(3);}}
 
 /* booster board */
 const SLOT_HEX=[...COLORS.map(c=>c.hex),'#ffffff'];
@@ -1102,6 +1155,11 @@ async function clearSet(initial,o){
     grid[r][c]=null;p._dead=true;
   });
   sfx.pop(chain);
+  let hits=0;
+  cleared.forEach(k=>{if(ice.has(k)){const hp=ice.get(k)-1;if(hp<=0)ice.delete(k);else ice.set(k,hp);hits++;}});
+  if(hits)paintIce();
+  if(S.bossHP>0)S.bossHP=Math.max(0,S.bossHP-cleared.size);
+  if(!S.fever)S.charge=Math.min(30,S.charge+cleared.size);
   addScore(pts*chain);
   if(cleared.size&&chain>=2){const [r,c]=keyRC([...cleared][Math.floor(cleared.size/2)]);floatAt(r,c,'x'+chain,'#ff8a00');}
   let softAny=false;popFx.forEach(v=>{if(v.soft)softAny=true;});
@@ -1186,11 +1244,14 @@ async function resolve(swapKeys){
 }
 
 /* ---------- turns ---------- */
-function beginMove(){if(S.free>0)S.free--;else S.moves--;rainbowGiven=false;hud();}
+function beginMove(){S.streak++;if(S.free>0)S.free--;else S.moves--;rainbowGiven=false;hud();}
 async function endMove(){
   if(S.dbl>0){if(dblFresh)dblFresh=false;else S.dbl--;}
   hud();
   if(!findMove()){say('No moves left, shuffling');await sleep(500);await shuffleBoard(false);await resolve();}
+  if(S.fever>0)S.fever--;
+  if(!S.fever&&S.charge>=30){S.charge=0;S.fever=3;say('FEVER! Next 3 moves ×2');boardGlow('#ffd93d');}
+  hud();
   if(S.moves<=0){await finish();return;}
   busy=false;schedHint();
 }
@@ -1200,7 +1261,7 @@ async function trySwap(r1,c1,r2,c2){
   doSwap(r1,c1,r2,c2);await sleep(210);
   const hasR=a.type==='rainbow'||b.type==='rainbow';
   const groups=findGroups();
-  if(!hasR&&!a.type&&!b.type&&!groups.length){doSwap(r1,c1,r2,c2);sfx.bad();await sleep(210);busy=false;schedHint();return;}
+  if(!hasR&&!a.type&&!b.type&&!groups.length){doSwap(r1,c1,r2,c2);S.streak=0;hud();sfx.bad();await sleep(210);busy=false;schedHint();return;}
   beginMove();
   const k1=r1*N+c1,k2=r2*N+c2;
   if(hasR){await rainbowSwap(a,b,k2,k1);}
@@ -1302,11 +1363,12 @@ function tap(rc){
 }
 
 /* ---------- levels ---------- */
-function levelConfig(n){return {moves:24+Math.min(n-1,6),goal:2500+1000*(n-1)};}
+function levelConfig(n){return {moves:24+Math.min(n-1,6),goal:2500+1000*(n-1),ice:n<3?0:Math.min(12,3+Math.floor(n/3)+(n%5===0?2:0)),boss:n%5===0?65+Math.floor(n/5)*15:0};}
 async function startLevel(n){
   busy=true;unhint();setSel(null);
   const cfg=levelConfig(n);
-  Object.assign(S,{level:n,moves:cfg.moves,goal:cfg.goal,score:0,free:0,dbl:0,over:false,reached:false,used:{}});
+  Object.assign(S,{level:n,moves:cfg.moves,goal:cfg.goal,score:0,free:0,dbl:0,over:false,reached:false,used:{},streak:0,charge:0,fever:0,bossMax:cfg.boss,bossHP:cfg.boss});
+  ice.clear();
   pendingShuffle=false;dblFresh=false;
   starLit=[false,false,false];['m1','m2','m3'].forEach(id=>$('#'+id).classList.remove('on'));
   scoreShown=0;$('#score').textContent='0';resetTray();setHeat(0);board.classList.remove('lose');setWorld(worldOf(n));
@@ -1318,6 +1380,7 @@ async function startLevel(n){
       grid[r][c]=mk(col);
     }
   }while(!findMove());
+  const iceKeys=Array.from({length:N*N},(_,i)=>i);shuf(iceKeys);iceKeys.slice(0,cfg.ice).forEach(k=>ice.set(k,2));paintIce();
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
     const p=grid[r][c];mkEl(p);p.el.style.transition='none';place(p,r-N-2,c);void p.el.offsetWidth;
     p.el.style.transition='';p.el.style.transitionDelay=(c*35+(N-r)*18)+'ms';place(p,r,c,.55);
@@ -1329,8 +1392,8 @@ async function startLevel(n){
 }
 async function finish(){
   S.over=true;busy=true;unhint();
-  const win=S.score>=S.goal;
-  const nst=S.score>=S.goal*1.9?3:S.score>=S.goal*1.4?2:win?1:0;
+  const win=S.score>=S.goal&&S.bossHP===0&&ice.size===0;
+  const nst=!win?0:S.score>=S.goal*1.9?3:S.score>=S.goal*1.4?2:1;
   const key='best'+S.level;if(S.score>(best[key]||0))best[key]=S.score;
   best['s'+S.level]=Math.max(best['s'+S.level]||0,nst);
   if(win)best.level=Math.max(best.level||1,Math.min(LEVELS,S.level+1));
@@ -1348,10 +1411,10 @@ async function finish(){
   }else{
     board.classList.add('lose');sfx.lose();await sleep(1000);
   }
-  $('#endTitle').textContent=last?'Map cleared!':win?'Level '+S.level+' complete':'Out of moves';
+  $('#endTitle').textContent=last?'Map cleared!':win?(S.bossMax?'Boss defeated!':'Level '+S.level+' complete'):'Out of moves';
   $('#endStars').innerHTML=[0,1,2].map(i=>'<svg viewBox="0 0 24 24" class="'+(i<nst?'on':'')+'" style="--i:'+i+'"><use href="#star"/></svg>').join('');
   $('#endScore').textContent='0';
-  $('#endMsg').textContent=win?(nst===3?'Three stars! ':'')+'Best on this level: '+fmt(best[key])+'.'+(nst<3?' Reach '+fmt(S.goal*1.9)+' for three stars.':''):('You needed '+fmt(S.goal)+' points. Boosters are the fastest way to get there.');
+  $('#endMsg').textContent=win?(nst===3?'Three stars! ':'')+'Best on this level: '+fmt(best[key])+'.'+(nst<3?' Reach '+fmt(S.goal*1.9)+' for three stars.':''):('Goals remaining: '+(S.score<S.goal?fmt(S.goal-S.score)+' points; ':'')+(ice.size?ice.size+' frozen cells; ':'')+(S.bossHP?S.bossHP+' boss HP; ':'')+'try again!');
   $('#bNext').hidden=!win||last;
   $('#end').hidden=false;
   countUp($('#endScore'),S.score,1100);
@@ -1362,6 +1425,7 @@ async function finish(){
 /* ---------- guide ---------- */
 function buildGuide(){
   $('#rules').innerHTML=
+   '<div><b>Combo.</b> Consecutive valid moves increase your score multiplier by 0.25, up to ×2. Invalid swaps reset it. Cascades retain their original multiplier.</div><div><b>Fever.</b> Clear 30 pieces to double points for the next three moves.</div><div><b>Frozen jellies.</b> From level 3, clear a jelly on an icy tile twice to melt it. Ice stays on the tile as pieces fall; boosters count too. Clear every ice tile to win.</div><div><b>Boss levels.</b> Every fifth level has a boss. Each cleared piece deals one damage. Defeat the boss and complete the other goals before moves run out.</div>'+
    '<div><b>Using a booster.</b> Match it with its color, swap it with any neighbour, or tap it twice. Boosters hit other boosters, so chains happen.</div>'+
    '<div><b>Where they come from.</b> Match 4 of a color and that color always drops one of its own boosters. A plain match of 3 has a small chance to drop one, higher during chain reactions.</div>'+
    '<div><b>Rainbow Ball (rare).</b> It appears from 5 in a line, a T or L shape, the 4th step of a chain reaction, or about a 1% lucky drop on any match.</div>'+
@@ -1406,7 +1470,7 @@ function buildMap(){
     html+='<div class="wban'+(b.w*PER+1>hi?' lock':'')+'" style="top:'+pc(b.y)+';--wc1:'+W.c1+'"><i class="sp-shape_3_'+b.w+'"></i><span>'+W.n+'</span><i class="sp-shape_3_'+b.w+'"></i></div>';});
   pts.forEach(p=>{
     const n=p.n,w=worldOf(n),W=WORLDS[w],st=starsOf(n),locked=n>hi,done=!locked&&st>0,cur=!locked&&!done;
-    html+='<button type="button" class="node'+(locked?' locked':done?' done':' cur')+'" data-n="'+n+'" style="left:'+p.x.toFixed(2)+'%;top:'+pc(p.y)+';--wc1:'+W.c1+';--wc2:'+W.c2+'"'+(locked?' disabled':'')+' aria-label="Level '+n+(locked?', locked':done?', '+st+' stars':'')+'">'+
+    html+='<button type="button" class="node'+(locked?' locked':done?' done':' cur')+(n%5===0?' boss':'')+'" data-n="'+n+'" style="left:'+p.x.toFixed(2)+'%;top:'+pc(p.y)+';--wc1:'+W.c1+';--wc2:'+W.c2+'"'+(locked?' disabled':'')+' aria-label="Level '+n+(locked?', locked':done?', '+st+' stars':'')+'">'+
       (locked?LOCK:'<span class="num">'+n+'</span>')+
       (done?'<span class="ns">'+[0,1,2].map(i=>'<svg viewBox="0 0 24 24" class="'+(i<st?'on':'')+'"><use href="#star"/></svg>').join('')+'</span>':'')+
       (cur?'<i class="mas sp-shape_3_'+w+'"></i>':'')+'</button>';
@@ -1420,7 +1484,7 @@ function openMap(){
 function openLevelCard(n){
   const cfg=levelConfig(n),w=worldOf(n),W=WORLDS[w],st=starsOf(n);
   const chip=$('#lcWorld');chip.style.setProperty('--wc1',W.c1);chip.textContent='World '+(w+1)+' \u00b7 '+W.n;
-  $('#lcTitle').textContent='Level '+n;$('#lcGoal').textContent=fmt(cfg.goal);$('#lcMoves').textContent=cfg.moves;
+  $('#lcTitle').textContent='Level '+n+(cfg.boss?' · '+bossNames[w]:'');$('#lcGoal').textContent=fmt(cfg.goal);$('#lcMoves').textContent=cfg.moves;
   $('#lcBest').textContent=best['best'+n]?fmt(best['best'+n]):'-';
   $('#lcStars').innerHTML=[0,1,2].map(i=>'<svg viewBox="0 0 24 24" class="'+(i<st?'on':'')+'" style="--i:'+i+'"><use href="#star"/></svg>').join('');
   $('#bLcPlay').dataset.n=n;$('#lvlcard').hidden=false;
@@ -1434,7 +1498,7 @@ $('#bGuideClose').onclick=()=>{$('#guide').hidden=true;};
 $('#bHint').onclick=()=>{audio();showHint();};
 function setSoundUi(){const b=$('#bSound'),l=muted?'Sound off':'Sound on';b.querySelector('.lbl').textContent=l;b.setAttribute('aria-pressed',String(!muted));b.setAttribute('aria-label',l);b.classList.toggle('off',muted);}
 $('#bSound').onclick=()=>{audio();muted=!muted;setSoundUi();best.muted=muted;save();};
-$('#bRestart').onclick=()=>{if(!$('#intro').hidden)return;$('#end').hidden=true;startLevel(S.level);};
+$('#bRestart').onclick=()=>{if(!$('#intro').hidden||(busy&&!S.over))return;$('#end').hidden=true;startLevel(S.level);};
 $('#bNext').onclick=()=>{$('#end').hidden=true;startLevel(S.level+1);};
 $('#bRetry').onclick=()=>{$('#end').hidden=true;startLevel(S.level);};
 $('#shapes').onchange=e=>{shapeMode=e.target.value;best.shapes=shapeMode;save();grid.forEach(row=>row.forEach(p=>p&&paint(p)));};
@@ -1455,7 +1519,7 @@ $('#bMap').onclick=openMap;$('#bEndMap').onclick=openMap;
 $('#bMapClose').onclick=()=>{$('#map').hidden=true;$('#lvlcard').hidden=true;};
 $('#bLcClose').onclick=()=>{$('#lvlcard').hidden=true;};
 $('#mapBox').addEventListener('click',e=>{const b=e.target.closest('.node');if(b&&!b.disabled){audio();openLevelCard(+b.dataset.n);}});
-$('#bLcPlay').onclick=()=>{const n=+$('#bLcPlay').dataset.n;['lvlcard','map','end','intro'].forEach(id=>{$('#'+id).hidden=true;});startLevel(n);};
+$('#bLcPlay').onclick=()=>{if(busy&&!S.over)return;const n=+$('#bLcPlay').dataset.n;['lvlcard','map','end','intro'].forEach(id=>{$('#'+id).hidden=true;});startLevel(n);};
 
 load();
 if(best.muted){muted=true;setSoundUi();}
